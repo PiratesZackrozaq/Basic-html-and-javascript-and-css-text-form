@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>React Members Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Bungee+Inline&family=Bungee&family=Buda:wght@300&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Header Section -->
+        <header class="dashboard-header">
+            <h1 class="main-title">react member</h1>
+        </header>
+
+        <!-- Main Content -->
+        <main class="dashboard-main">
+            <!-- Left Panel: Create/Edit Form -->
+            <section class="form-section">
+                <h2 class="section-title">Create.</h2>
+                
+                <div class="form-container">
+                    <form id="memberForm" class="member-form">
+                        <div class="form-group">
+                            <label for="firstName" class="form-label">Front Name</label>
+                            <input 
+                                type="text" 
+                                id="firstName" 
+                                name="firstName"
+                                class="form-input"
+                                placeholder="Enter first name"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="lastName" class="form-label">LAST Name</label>
+                            <input 
+                                type="text" 
+                                id="lastName" 
+                                name="lastName"
+                                class="form-input"
+                                placeholder="Enter last name"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email" class="form-label">Email Address</label>
+                            <input 
+                                type="email" 
+                                id="email" 
+                                name="email"
+                                class="form-input"
+                                placeholder="nama@gmail.com"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn-create" id="createBtn">
+                                <span class="btn-text">CREATE</span>
+                            </button>
+                            <button type="button" class="btn-cancel" id="cancelBtn" style="display: none;">
+                                <span class="btn-text">CANCEL</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Right Panel: Members Display -->
+            <section class="members-section">
+                <h2 class="section-title">Members.</h2>
+                
+                <div class="members-grid" id="membersGrid">
+                    <!-- Member cards will be dynamically added here -->
+                </div>
+            </section>
+        </main>
+
+        <!-- Edit Modal -->
+        <div class="modal" id="editModal">
+            <div class="modal-content">
+                <h3 class="modal-title">Edit Member</h3>
+                <form id="editForm" class="edit-form">
+                    <input type="hidden" id="editId">
+                    
+                    <div class="form-group">
+                        <label for="editFirstName" class="form-label">First Name</label>
+                        <input type="text" id="editFirstName" class="form-input" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="editLastName" class="form-label">Last Name</label>
+                        <input type="text" id="editLastName" class="form-input" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="editEmail" class="form-label">Email</label>
+                        <input type="email" id="editEmail" class="form-input" required>
+                    </div>
+                    
+                    <div class="modal-actions">
+                        <button type="submit" class="btn-save">SAVE</button>
+                        <button type="button" class="btn-close" id="closeModal">CLOSE</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
